@@ -14,6 +14,10 @@ public final class BankDashboardPage extends BasePage {
         wait.until(elementToBeClickable(LOGOUT));
     }
 
+    public BankSectionPage openSection(String section) {
+        return new BankSectionPage(driver, section);
+    }
+
     public String welcomeMessage() {
         return text(WELCOME);
     }
