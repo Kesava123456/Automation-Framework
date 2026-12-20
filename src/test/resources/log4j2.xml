@@ -1,0 +1,11 @@
+<Configuration>
+  <Appenders>
+    <Console name="Console">
+      <PatternLayout pattern="%d{HH:mm:ss} %-5p [%t] %c{1} %m%n"/>
+    </Console>
+  </Appenders>
+  <Loggers>
+    <Logger name="automation" level="info"/>
+    <Root level="warn"><AppenderRef ref="Console"/></Root>
+  </Loggers>
+</Configuration>
