@@ -1,11 +1,14 @@
 <Configuration>
   <Appenders>
+    <File name="Events" fileName="target/logs/tests.jsonl" append="false">
+      <PatternLayout alwaysWriteExceptions="false" pattern='{"timestamp":"%d{ISO8601_OFFSET_DATE_TIME_HHMM}","thread":"%enc{%t}{JSON}","caseId":"%enc{%X{caseId}}{JSON}","browser":"%enc{%X{browser}}{JSON}","status":"%X{status}","durationMs":"%X{durationMs}","errorType":"%enc{%X{errorType}}{JSON}","message":"%enc{%m}{JSON}"}%n'/>
+    </File>
     <Console name="Console">
       <PatternLayout pattern="%d{HH:mm:ss} %-5p [%t] %c{1} %m%n"/>
     </Console>
   </Appenders>
   <Loggers>
-    <Logger name="automation" level="info"/>
+    <Logger name="automation" level="info"><AppenderRef ref="Events"/></Logger>
     <Root level="warn"><AppenderRef ref="Console"/></Root>
   </Loggers>
 </Configuration>

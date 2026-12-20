@@ -25,7 +25,7 @@ On Linux use `sh ./mvnw clean test`. Each clean run replaces the reports. Surefi
 | regression (default) | Bundled tasks.html | Valid and blank task submissions |
 | smoke | Bundled tasks.html | Valid submission |
 | deployment | Configured URL | Exact browser title after navigation |
-| bank | QA Playground SecureBank | Sign in, verify dashboard and sign out |
+| bank | QA Playground SecureBank | Login, logout, accounts, transactions, profile and transfer form |
 
 ## Run the bank login test
 
@@ -43,7 +43,7 @@ try {
 }
 ```
 
-In Jenkins, install Credentials Binding and add a username/password credential with ID `qaplayground-bank` in the trusted job folder. Choose the `bank` suite. This suite signs in only on the fixed QA Playground login page and ignores BASE_URL.
+The bank group uses the site's standard demo account by default. To override it in Jenkins, add a username/password credential named `qaplayground-bank` in the trusted job folder and enable USE_BANK_CREDENTIALS. The bank group signs in only on the fixed QA Playground login page.
 
 The local examples exercise the framework. The deployment check only verifies the landing page title. It cannot establish that sign-in or other workflows work.
 
@@ -70,7 +70,9 @@ Java system properties override environment variables. Use `-Dbrowser=chrome` or
 
 Push the repository to your team's Git host and create a Pipeline from SCM using Jenkinsfile. Configure a trusted Windows or Linux agent labeled `ui-tests` with Git, a JDK, and the selected browser. Install Pipeline, Git and JUnit plugins. Configure a repository webhook for CI. Restrict job parameters to trusted users and approved test hosts.
 
-Run the default job once to register parameters. Jenkins publishes JUnit results and archives the Extent HTML and XML, including on test failures. Download the HTML artifact to view it. A missing report fails the publishing step.
+Run the job once to register parameters and 15-minute Git polling. Jenkins defaults to all eight tests in headless Chrome. It publishes JUnit results and archives Extent HTML, XML and `target/logs/tests.jsonl`. Each JSON line records a test start or finish with case ID, browser and thread. Completion events add status, duration in milliseconds and any exception type. Download the HTML artifact to view it. A missing XML report fails the publishing step.
+
+Create a feature branch from main and open a pull request using the repository template. Build only trusted branches on local Jenkins. Include the build number and test counts in the review. Localhost links are accessible only on the Jenkins PC.
 
 After a successful deployment, call the job from the upstream Jenkins pipeline with your job name and environment values.
 
